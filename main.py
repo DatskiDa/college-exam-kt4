@@ -3,7 +3,7 @@ import sqlite3
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qsl, urlsplit
 
-from src import exam, interface, reports, storage
+from src import exam, interface, reports, storage, report
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -50,6 +50,13 @@ class Handler(BaseHTTPRequestHandler):
         elif url.path == "/exam":
             row = exam.update(db, int(args["id"]))
             self.send(interface.show_exam(row))
+        elif url.path == "/analysis":
+            rows = storage.list_completed_results(db)
+            if rows:
+                scores = {i: v for i, _, v in rows}
+                self.send(report.render(scores, 0)[1])
+            else:
+                self.send(interface.results([]))
         elif url.path in ("/results", "/csv"):
             rows = storage.list_completed_results(db)
             if url.path == "/csv":
