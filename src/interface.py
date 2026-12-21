@@ -64,6 +64,6 @@ def results(rows):
     lines = ''.join(f'<tr><td><a href="/exam?id={i}">{i}</a></td>'
                     f'<td>{s}</td><td>{v}</td></tr>' for i, s, v in rows)
     return page('<h1>Результаты</h1><a href="/csv">Скачать CSV</a>'
-                '<article><table><tr><th>Попытка</th><th>Участник</th>'
+                '<a href="/analysis">Графики</a><article><table><tr><th>Попытка</th><th>Участник</th>'
                 '<th>Балл</th></tr>' + lines + '</table>'
                 + ('' if lines else 'Результатов пока нет') + '</article>')
